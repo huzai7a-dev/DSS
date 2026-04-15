@@ -1,4 +1,4 @@
-import { Wind, Grid, Droplets, Layers, Shirt, Package, FlaskConical } from "lucide-react";
+import { Wind, Grid, Droplets, Layers, Package, FlaskConical } from "lucide-react";
 
 export interface Process {
   id: string;
