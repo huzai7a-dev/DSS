@@ -1,9 +1,10 @@
 import { PROCESSES, Process } from "@/constants";
 import { cn } from "@/lib/utils";
+import type { ProcessId } from "@/lib/dssData";
 
 interface ProcessSelectionProps {
-  activeProcessId: string;
-  onSelect: (id: string) => void;
+  activeProcessId: ProcessId;
+  onSelect: (id: ProcessId) => void;
 }
 
 export default function ProcessSelection({

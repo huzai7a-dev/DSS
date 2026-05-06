@@ -1,15 +1,17 @@
 import { Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import type { FootprintResults } from "@/lib/calculations";
 
-export default function AuditInsights({ results }: { results: any }) {
-  if (!results || !results.suggestions) return null;
+export default function AuditInsights({ results }: { results: FootprintResults }) {
+  if (!results) return null;
 
-  const { primaryDriver, suggestions } = results;
+  const { primaryDriver, topRecommendations } = results;
   
   const highlightMap = {
     energy: "High Energy Intensity",
+    water: "High Water-Related Footprint",
     chemical: "High Chemical Usage",
-    material: "Material Optimization Required"
+    material: "Material Optimization Required",
   };
 
   return (
@@ -25,9 +27,28 @@ export default function AuditInsights({ results }: { results: any }) {
           <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-primary mb-1">
             Driver: {highlightMap[primaryDriver as keyof typeof highlightMap]}
           </p>
-          <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
-             We suggest implementing: <span className="text-secondarySlate font-bold">{suggestions.join(" or ")}</span>.
-          </p>
+          {topRecommendations.length > 0 ? (
+            <div className="space-y-2">
+              {topRecommendations.map((rec) => (
+                <p key={rec.title} className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                  <span className="text-secondarySlate font-bold">{rec.title}</span>{" "}
+                  saves{" "}
+                  <span className="text-secondarySlate font-bold">
+                    {rec.deltaKgCo2e.toFixed(1)} kg CO2e
+                  </span>{" "}
+                  (~{rec.improvementPercent.toFixed(1)}%) → projected total{" "}
+                  <span className="text-secondarySlate font-bold">
+                    {rec.projectedTotalKgCo2e.toFixed(1)}
+                  </span>
+                  .
+                </p>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
+              Add line items with defined alternatives in your DSS data to get ranked recommendations.
+            </p>
+          )}
         </div>
       </div>
       <Button

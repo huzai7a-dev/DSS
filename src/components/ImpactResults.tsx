@@ -10,8 +10,9 @@ import {
 } from "@/components/ui/table";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import AuditInsights from "./AuditInsights";
+import type { FootprintResults } from "@/lib/calculations";
 
-export default function ImpactResults({ results }: { results: any }) {
+export default function ImpactResults({ results }: { results: FootprintResults }) {
   if (!results) return null;
 
   const chartData = [
@@ -51,7 +52,7 @@ export default function ImpactResults({ results }: { results: any }) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="bg-white p-8 border-l-4 border-border shadow-sm">
           <p className="text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground mb-6">
-            Total Footprint (kg CO2)
+            Total Footprint (kg CO2e)
           </p>
           <div className="flex items-baseline gap-4">
             <span className="text-5xl font-heading font-bold text-foreground">
@@ -72,7 +73,7 @@ export default function ImpactResults({ results }: { results: any }) {
           </p>
           <div className="flex items-center gap-2">
             <span className="text-5xl font-heading font-bold text-primary">
-              {results.improvement}%
+              {results.improvementPercent.toFixed(1)}%
             </span>
             <TrendingUp className="w-8 h-8 text-primary" />
           </div>
@@ -136,7 +137,7 @@ export default function ImpactResults({ results }: { results: any }) {
               </TableRow>
               <TableRow className="hover:bg-white transition-colors">
                 <TableCell className="p-6 font-heading font-bold uppercase tracking-tight">
-                  Energy Consumption
+                    Energy Footprint
                 </TableCell>
                 <TableCell className="p-6 text-sm">{results.current.ef.toFixed(1)}</TableCell>
                 <TableCell className="p-6 text-sm font-bold text-primary">
@@ -148,7 +149,19 @@ export default function ImpactResults({ results }: { results: any }) {
               </TableRow>
               <TableRow className="hover:bg-white transition-colors">
                 <TableCell className="p-6 font-heading font-bold uppercase tracking-tight">
-                  Chemical Intensity
+                  Water Footprint
+                </TableCell>
+                <TableCell className="p-6 text-sm">{results.current.wf.toFixed(1)}</TableCell>
+                <TableCell className="p-6 text-sm font-bold text-primary">
+                  {results.alt.wf.toFixed(1)}
+                </TableCell>
+                <TableCell className="p-6 text-sm font-bold text-emerald-600">
+                  -{(results.current.wf - results.alt.wf).toFixed(1)}
+                </TableCell>
+              </TableRow>
+              <TableRow className="hover:bg-white transition-colors">
+                <TableCell className="p-6 font-heading font-bold uppercase tracking-tight">
+                    Chemical Footprint
                 </TableCell>
                 <TableCell className="p-6 text-sm">{results.current.cf.toFixed(1)}</TableCell>
                 <TableCell className="p-6 text-sm font-bold text-primary">

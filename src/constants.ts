@@ -1,7 +1,15 @@
-import { Wind, Grid, Droplets, Layers, Package, FlaskConical } from "lucide-react";
+import {
+  Wind,
+  Grid,
+  Droplets,
+  Layers,
+  Package,
+  Factory,
+} from "lucide-react";
+import type { ProcessId } from "@/lib/dssData";
 
 export interface Process {
-  id: string;
+  id: ProcessId;
   name: string;
   description: string;
   icon: any;
@@ -9,28 +17,16 @@ export interface Process {
 
 export const PROCESSES: Process[] = [
   {
+    id: "fiber_production",
+    name: "Fiber Production",
+    description: "Raw fiber preparation",
+    icon: Factory,
+  },
+  {
     id: "spinning",
     name: "Spinning",
     description: "Fiber refinement",
     icon: Wind,
-  },
-  {
-    id: "dyeing",
-    name: "Dyeing",
-    description: "Chemical treatment",
-    icon: Droplets,
-  },
-  {
-    id: "scouring",
-    name: "Scouring",
-    description: "Wet pretreatment",
-    icon: FlaskConical,
-  },
-  {
-    id: "finishing",
-    name: "Finishing",
-    description: "Surface completion",
-    icon: Layers,
   },
   {
     id: "knitting",
@@ -39,25 +35,27 @@ export const PROCESSES: Process[] = [
     icon: Grid,
   },
   {
-    id: "packaging",
-    name: "Packaging",
-    description: "Distribution ready",
+    id: "dyeing",
+    name: "Dyeing",
+    description: "Chemical treatment",
+    icon: Droplets,
+  },
+  {
+    id: "finishing",
+    name: "Finishing",
+    description: "Surface completion",
+    icon: Layers,
+  },
+  {
+    id: "garment_manufacturing",
+    name: "Garment Manufacturing",
+    description: "Cut, sew, assembly",
+    icon: Factory,
+  },
+  {
+    id: "packaging_distribution",
+    name: "Packaging & Distribution",
+    description: "Pack and ship",
     icon: Package,
   },
 ];
-
-export interface AuditData {
-  materialAmount: number;
-  electricity_kwh: number;
-  steam_mj: number;
-  chemicalAmount: number;
-  waterUsage: number;
-}
-
-export const INITIAL_AUDIT_DATA: AuditData = {
-  materialAmount: 5000,
-  electricity_kwh: 1.07,
-  steam_mj: 3.16,
-  chemicalAmount: 2.19,
-  waterUsage: 110,
-};

@@ -6,13 +6,22 @@ import ImpactResults from "./components/ImpactResults";
 import Footer from "./components/Footer";
 import { useAuditLogic } from "./hooks/useAuditLogic";
 import { motion, AnimatePresence } from "framer-motion";
+import type { ProcessId } from "./lib/dssData";
 
 export default function App() {
-  const [activeProcessId, setActiveProcessId] = useState("dyeing");
-  const { auditData, setAuditData, applyBenchmark, runCalculation, results } = useAuditLogic();
+  const [activeProcessId, setActiveProcessId] = useState<ProcessId>("dyeing");
+  const {
+    dssData,
+    dssError,
+    auditInput,
+    setAuditInput,
+    applyBenchmark,
+    runCalculation,
+    results,
+  } = useAuditLogic();
   const [showResults, setShowResults] = useState(false);
 
-  const handleSelect = (id: string) => {
+  const handleSelect = (id: ProcessId) => {
     setActiveProcessId(id);
     applyBenchmark(id);
     // Smooth scroll to AuditInput stage 2
@@ -35,6 +44,11 @@ export default function App() {
       <Header />
       
       <main className="max-w-7xl mx-auto px-8 py-12 space-y-24">
+        {dssError && (
+          <div className="bg-destructive/10 border border-destructive/20 p-6 text-sm">
+            Failed to load DSS data: {dssError}
+          </div>
+        )}
         <motion.div
            initial={{ opacity: 0, y: 20 }}
            whileInView={{ opacity: 1, y: 0 }}
@@ -53,11 +67,14 @@ export default function App() {
            viewport={{ once: true }}
            transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <AuditInput 
-            data={auditData} 
-            onChange={setAuditData} 
-            onCalculate={handleCalculate}
-          />
+          {dssData && (
+            <AuditInput 
+              dssData={dssData}
+              data={auditInput} 
+              onChange={setAuditInput} 
+              onCalculate={handleCalculate}
+            />
+          )}
         </motion.div>
 
         <AnimatePresence>
