@@ -23,7 +23,7 @@ export function useAuditLogic() {
         if (cancelled) return;
         setDssData(data);
         setDssError(null);
-        // Sensible default: pre-fill dyeing benchmark so Stage 2 isn’t empty on first load.
+        // Pre-fill the dyeing benchmark with zeroed values so Stage 2 starts at 0 on first load.
         setAuditInput((prev) => {
           const empty =
             prev.materials.length === 0 &&
@@ -31,7 +31,13 @@ export function useAuditLogic() {
             prev.water.length === 0 &&
             prev.chemicals.length === 0;
           if (!empty) return prev;
-          return data.benchmarks_by_process.dyeing;
+          const dyeing = data.benchmarks_by_process.dyeing;
+          return {
+            materials: dyeing.materials.map((m) => ({ ...m, quantityKg: 0 })),
+            energy: dyeing.energy.map((e) => ({ ...e, amount: 0 })),
+            water: dyeing.water.map((w) => ({ ...w, liters: 0 })),
+            chemicals: dyeing.chemicals.map((c) => ({ ...c, quantityKg: 0 })),
+          };
         });
       })
       .catch((err) => {
@@ -47,10 +53,21 @@ export function useAuditLogic() {
   const processes = useMemo(() => dssData?.processes ?? [], [dssData]);
 
   const applyBenchmark = useCallback(
-    (processId: ProcessId) => {
+    (processId: ProcessId, options?: { zeroed?: boolean }) => {
       if (!dssData) return;
       const benchmark = dssData.benchmarks_by_process[processId];
-      if (benchmark) setAuditInput(benchmark);
+      if (benchmark) {
+        if (options?.zeroed) {
+          setAuditInput({
+            materials: benchmark.materials.map((m) => ({ ...m, quantityKg: 0 })),
+            energy: benchmark.energy.map((e) => ({ ...e, amount: 0 })),
+            water: benchmark.water.map((w) => ({ ...w, liters: 0 })),
+            chemicals: benchmark.chemicals.map((c) => ({ ...c, quantityKg: 0 })),
+          });
+        } else {
+          setAuditInput(benchmark);
+        }
+      }
     },
     [dssData]
   );

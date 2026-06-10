@@ -1,12 +1,14 @@
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import type { AuditInput as AuditInputModel, DssData } from "@/lib/dssData";
+import type { AuditInput as AuditInputModel, DssData, ProcessId } from "@/lib/dssData";
 
 interface AuditInputProps {
   dssData: DssData;
   data: AuditInputModel;
   onChange: (data: AuditInputModel) => void;
   onCalculate: () => void;
+  activeProcessId: ProcessId;
+  onLoadBenchmark: () => void;
 }
 
 export default function AuditInput({
@@ -14,6 +16,8 @@ export default function AuditInput({
   data,
   onChange,
   onCalculate,
+  activeProcessId,
+  onLoadBenchmark,
 }: AuditInputProps) {
   const updateMaterial = (idx: number, patch: Partial<AuditInputModel["materials"][number]>) => {
     const next = data.materials.map((m, i) => (i === idx ? { ...m, ...patch } : m));
@@ -83,6 +87,17 @@ export default function AuditInput({
     onChange({ ...data, chemicals: data.chemicals.filter((_, i) => i !== idx) });
   };
 
+  const activeProcessName = dssData.processes.find((p) => p.id === activeProcessId)?.name ?? "Selected Process";
+
+  const clearForm = () => {
+    onChange({
+      materials: [],
+      energy: [],
+      water: [],
+      chemicals: [],
+    });
+  };
+
   return (
     <section
       className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
@@ -98,6 +113,23 @@ export default function AuditInput({
           and scenario, and chemical types and quantities. Each category supports multiple
           rows (Σ formulas).
         </p>
+
+        <div className="space-y-3 mb-8">
+          <Button 
+            variant="outline" 
+            className="w-full justify-start text-xs font-bold font-heading uppercase tracking-wider h-11 border-primary/30 hover:border-primary text-primary hover:bg-primary/5 transition-all"
+            onClick={onLoadBenchmark}
+          >
+            ⚡ Load {activeProcessName} Benchmark
+          </Button>
+          <Button 
+            variant="ghost" 
+            className="w-full justify-start text-xs font-bold font-heading uppercase tracking-wider h-11 text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-all"
+            onClick={clearForm}
+          >
+            🗑️ Clear Form
+          </Button>
+        </div>
         {/* <div className="p-6 bg-muted border-l-4 border-primary">
           <p className="text-xs font-bold font-heading uppercase text-primary mb-2">
             Formulas

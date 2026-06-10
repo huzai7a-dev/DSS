@@ -1,128 +1,575 @@
 {
   "version": 2,
   "processes": [
-    { "id": "fiber_production", "name": "Fiber production" },
-    { "id": "spinning", "name": "Spinning department" },
-    { "id": "knitting", "name": "Knitting department" },
-    { "id": "dyeing", "name": "Dyeing department" },
-    { "id": "finishing", "name": "Finishing department" },
-    { "id": "garment_manufacturing", "name": "Garment manufacturing department" },
-    { "id": "packaging_distribution", "name": "Packaging and distribution" }
+    {
+      "id": "fiber_production",
+      "name": "Fiber production"
+    },
+    {
+      "id": "spinning",
+      "name": "Spinning department"
+    },
+    {
+      "id": "knitting",
+      "name": "Knitting department"
+    },
+    {
+      "id": "dyeing",
+      "name": "Dyeing department"
+    },
+    {
+      "id": "finishing",
+      "name": "Finishing department"
+    },
+    {
+      "id": "garment_manufacturing",
+      "name": "Garment manufacturing department"
+    },
+    {
+      "id": "packaging_distribution",
+      "name": "Packaging and distribution"
+    }
   ],
   "materials": [
-    { "id": "cotton_conventional", "name": "Cotton (conventional)", "ef_kgco2_per_kg": 5.0, "alternatives": ["cotton_organic", "cotton_recycled"] },
-    { "id": "cotton_organic", "name": "Cotton (organic / better practices)", "ef_kgco2_per_kg": 2.6, "alternatives": ["cotton_recycled"] },
-    { "id": "cotton_recycled", "name": "Cotton (recycled / reclaimed)", "ef_kgco2_per_kg": 1.9, "alternatives": [] },
-    { "id": "polyester_virgin", "name": "Polyester (virgin)", "ef_kgco2_per_kg": 6.4, "alternatives": ["polyester_recycled"] },
-    { "id": "polyester_recycled", "name": "Polyester (recycled rPET)", "ef_kgco2_per_kg": 3.2, "alternatives": [] },
-    { "id": "viscose_conventional", "name": "Viscose / rayon (conventional)", "ef_kgco2_per_kg": 5.2, "alternatives": ["lyocell_tencel"] },
-    { "id": "lyocell_tencel", "name": "Lyocell (e.g. closed-loop)", "ef_kgco2_per_kg": 3.4, "alternatives": [] },
-    { "id": "wool", "name": "Wool", "ef_kgco2_per_kg": 17.0, "alternatives": ["wool_recycled"] },
-    { "id": "wool_recycled", "name": "Wool (recycled)", "ef_kgco2_per_kg": 4.5, "alternatives": [] },
-    { "id": "linen", "name": "Linen / flax", "ef_kgco2_per_kg": 4.0, "alternatives": [] },
-    { "id": "nylon_virgin", "name": "Nylon (virgin)", "ef_kgco2_per_kg": 8.5, "alternatives": ["nylon_recycled"] },
-    { "id": "nylon_recycled", "name": "Nylon (recycled)", "ef_kgco2_per_kg": 4.2, "alternatives": [] }
+    {
+      "id": "cotton_conventional",
+      "name": "Cotton (conventional)",
+      "ef_kgco2_per_kg": 5.0,
+      "alternatives": [
+        "cotton_organic",
+        "cotton_recycled"
+      ]
+    },
+    {
+      "id": "cotton_organic",
+      "name": "Cotton (organic / better practices)",
+      "ef_kgco2_per_kg": 2.6,
+      "alternatives": [
+        "cotton_recycled"
+      ]
+    },
+    {
+      "id": "cotton_recycled",
+      "name": "Cotton (recycled / reclaimed)",
+      "ef_kgco2_per_kg": 1.9,
+      "alternatives": []
+    },
+    {
+      "id": "polyester_virgin",
+      "name": "Polyester (virgin)",
+      "ef_kgco2_per_kg": 6.4,
+      "alternatives": [
+        "polyester_recycled"
+      ]
+    },
+    {
+      "id": "polyester_recycled",
+      "name": "Polyester (recycled rPET)",
+      "ef_kgco2_per_kg": 3.2,
+      "alternatives": []
+    },
+    {
+      "id": "viscose_conventional",
+      "name": "Viscose / rayon (conventional)",
+      "ef_kgco2_per_kg": 5.2,
+      "alternatives": [
+        "lyocell_tencel"
+      ]
+    },
+    {
+      "id": "lyocell_tencel",
+      "name": "Lyocell (e.g. closed-loop)",
+      "ef_kgco2_per_kg": 3.4,
+      "alternatives": []
+    },
+    {
+      "id": "wool",
+      "name": "Wool",
+      "ef_kgco2_per_kg": 17.0,
+      "alternatives": [
+        "wool_recycled"
+      ]
+    },
+    {
+      "id": "wool_recycled",
+      "name": "Wool (recycled)",
+      "ef_kgco2_per_kg": 4.5,
+      "alternatives": []
+    },
+    {
+      "id": "linen",
+      "name": "Linen / flax",
+      "ef_kgco2_per_kg": 4.0,
+      "alternatives": []
+    },
+    {
+      "id": "nylon_virgin",
+      "name": "Nylon (virgin)",
+      "ef_kgco2_per_kg": 8.5,
+      "alternatives": [
+        "nylon_recycled"
+      ]
+    },
+    {
+      "id": "nylon_recycled",
+      "name": "Nylon (recycled)",
+      "ef_kgco2_per_kg": 4.2,
+      "alternatives": []
+    }
   ],
   "energy_sources": [
-    { "id": "electricity_grid", "name": "Electricity — grid average", "unit": "kWh", "ef_kgco2_per_unit": 0.48, "alternatives": ["electricity_solar", "electricity_wind"] },
-    { "id": "electricity_solar", "name": "Electricity — onsite / PPA solar", "unit": "kWh", "ef_kgco2_per_unit": 0.045, "alternatives": [] },
-    { "id": "electricity_wind", "name": "Electricity — wind (low-carbon mix)", "unit": "kWh", "ef_kgco2_per_unit": 0.03, "alternatives": [] },
-    { "id": "steam_natural_gas", "name": "Steam / thermal — natural gas boiler", "unit": "MJ", "ef_kgco2_per_unit": 0.066, "alternatives": ["steam_biomass", "steam_electric_hp"] },
-    { "id": "steam_coal", "name": "Steam / thermal — coal / heavy fuel", "unit": "MJ", "ef_kgco2_per_unit": 0.095, "alternatives": ["steam_natural_gas", "steam_biomass"] },
-    { "id": "steam_biomass", "name": "Steam / thermal — sustainable biomass", "unit": "MJ", "ef_kgco2_per_unit": 0.028, "alternatives": [] },
-    { "id": "steam_electric_hp", "name": "Steam / thermal — electric heat pump (low-EF grid)", "unit": "MJ", "ef_kgco2_per_unit": 0.035, "alternatives": [] }
+    {
+      "id": "electricity_grid",
+      "name": "Electricity — grid average",
+      "unit": "kWh",
+      "ef_kgco2_per_unit": 0.48,
+      "alternatives": [
+        "electricity_solar",
+        "electricity_wind"
+      ]
+    },
+    {
+      "id": "electricity_solar",
+      "name": "Electricity — onsite / PPA solar",
+      "unit": "kWh",
+      "ef_kgco2_per_unit": 0.045,
+      "alternatives": []
+    },
+    {
+      "id": "electricity_wind",
+      "name": "Electricity — wind (low-carbon mix)",
+      "unit": "kWh",
+      "ef_kgco2_per_unit": 0.03,
+      "alternatives": []
+    },
+    {
+      "id": "steam_natural_gas",
+      "name": "Steam / thermal — natural gas boiler",
+      "unit": "MJ",
+      "ef_kgco2_per_unit": 0.066,
+      "alternatives": [
+        "steam_biomass",
+        "steam_electric_hp"
+      ]
+    },
+    {
+      "id": "steam_coal",
+      "name": "Steam / thermal — coal / heavy fuel",
+      "unit": "MJ",
+      "ef_kgco2_per_unit": 0.095,
+      "alternatives": [
+        "steam_natural_gas",
+        "steam_biomass"
+      ]
+    },
+    {
+      "id": "steam_biomass",
+      "name": "Steam / thermal — sustainable biomass",
+      "unit": "MJ",
+      "ef_kgco2_per_unit": 0.028,
+      "alternatives": []
+    },
+    {
+      "id": "steam_electric_hp",
+      "name": "Steam / thermal — electric heat pump (low-EF grid)",
+      "unit": "MJ",
+      "ef_kgco2_per_unit": 0.035,
+      "alternatives": []
+    }
   ],
   "water_scenarios": [
-    { "id": "water_municipal_cold", "name": "Water — municipal supply + cold use", "unit": "L", "ef_kgco2_per_unit": 0.00045, "alternatives": ["water_recycled_low", "water_rain_harvest"] },
-    { "id": "water_heated_softened", "name": "Water — heated / softened (higher impact)", "unit": "L", "ef_kgco2_per_unit": 0.0018, "alternatives": ["water_municipal_cold", "water_recycled_low"] },
-    { "id": "water_recycled_low", "name": "Water — high recycled / ZLD-style (lower EF)", "unit": "L", "ef_kgco2_per_unit": 0.00022, "alternatives": [] },
-    { "id": "water_rain_harvest", "name": "Water — rainwater / low-energy source", "unit": "L", "ef_kgco2_per_unit": 0.00012, "alternatives": [] }
+    {
+      "id": "water_municipal_cold",
+      "name": "Water — municipal supply + cold use",
+      "unit": "L",
+      "ef_kgco2_per_unit": 0.00045,
+      "alternatives": [
+        "water_recycled_low",
+        "water_rain_harvest"
+      ]
+    },
+    {
+      "id": "water_heated_softened",
+      "name": "Water — heated / softened (higher impact)",
+      "unit": "L",
+      "ef_kgco2_per_unit": 0.0018,
+      "alternatives": [
+        "water_municipal_cold",
+        "water_recycled_low"
+      ]
+    },
+    {
+      "id": "water_recycled_low",
+      "name": "Water — high recycled / ZLD-style (lower EF)",
+      "unit": "L",
+      "ef_kgco2_per_unit": 0.00022,
+      "alternatives": []
+    },
+    {
+      "id": "water_rain_harvest",
+      "name": "Water — rainwater / low-energy source",
+      "unit": "L",
+      "ef_kgco2_per_unit": 0.00012,
+      "alternatives": []
+    }
   ],
   "chemicals": [
-    { "id": "dye_reactive_standard", "name": "Dyes — reactive (standard system)", "ef_kgco2_per_kg": 9.5, "alternatives": ["dye_low_temp", "dye_natural_limited"] },
-    { "id": "dye_low_temp", "name": "Dyes — low-temperature / high-fixation", "ef_kgco2_per_kg": 5.8, "alternatives": ["dye_natural_limited"] },
-    { "id": "dye_disperse_standard", "name": "Dyes — disperse (polyester)", "ef_kgco2_per_kg": 10.2, "alternatives": ["dye_disperse_optimized"] },
-    { "id": "dye_disperse_optimized", "name": "Dyes — disperse (optimized bath)", "ef_kgco2_per_kg": 6.5, "alternatives": [] },
-    { "id": "dye_natural_limited", "name": "Dyes — natural / low-salt (limited applicability)", "ef_kgco2_per_kg": 3.5, "alternatives": [] },
-    { "id": "salt_process", "name": "Salt (Glauber's / NaCl) — process", "ef_kgco2_per_kg": 0.35, "alternatives": ["salt_reduced_profile"] },
-    { "id": "salt_reduced_profile", "name": "Salt — reduced-salt recipe profile", "ef_kgco2_per_kg": 0.2, "alternatives": [] },
-    { "id": "auxiliaries_standard", "name": "Auxiliaries — surfactants, dispersants (standard)", "ef_kgco2_per_kg": 6.0, "alternatives": ["auxiliaries_green"] },
-    { "id": "auxiliaries_green", "name": "Auxiliaries — bio-based / low-toxicity", "ef_kgco2_per_kg": 3.2, "alternatives": [] },
-    { "id": "caustic_soda", "name": "Caustic soda (NaOH)", "ef_kgco2_per_kg": 2.1, "alternatives": ["caustic_recovery"] },
-    { "id": "caustic_recovery", "name": "Caustic — recovery / closed loop", "ef_kgco2_per_kg": 0.9, "alternatives": [] },
-    { "id": "bleach_h2o2_route", "name": "Bleaching — peroxide-based route", "ef_kgco2_per_kg": 4.5, "alternatives": ["bleach_enzyme_prep"] },
-    { "id": "bleach_enzyme_prep", "name": "Bleaching — enzyme prep (reduced chemistry)", "ef_kgco2_per_kg": 2.8, "alternatives": [] },
-    { "id": "softener_finishing_std", "name": "Finishing — softener (standard)", "ef_kgco2_per_kg": 7.0, "alternatives": ["softener_low_voc"] },
-    { "id": "softener_low_voc", "name": "Finishing — low-VOC / concentrated softener", "ef_kgco2_per_kg": 4.0, "alternatives": [] },
-    { "id": "resin_finishing", "name": "Finishing — resin / easy-care", "ef_kgco2_per_kg": 8.5, "alternatives": ["resin_low_formaldehyde"] },
-    { "id": "resin_low_formaldehyde", "name": "Finishing — low-formaldehyde resin", "ef_kgco2_per_kg": 5.5, "alternatives": [] }
+    {
+      "id": "dye_reactive_standard",
+      "name": "Dyes — reactive (standard system)",
+      "ef_kgco2_per_kg": 9.5,
+      "alternatives": [
+        "dye_low_temp",
+        "dye_natural_limited"
+      ]
+    },
+    {
+      "id": "dye_low_temp",
+      "name": "Dyes — low-temperature / high-fixation",
+      "ef_kgco2_per_kg": 5.8,
+      "alternatives": [
+        "dye_natural_limited"
+      ]
+    },
+    {
+      "id": "dye_disperse_standard",
+      "name": "Dyes — disperse (polyester)",
+      "ef_kgco2_per_kg": 10.2,
+      "alternatives": [
+        "dye_disperse_optimized"
+      ]
+    },
+    {
+      "id": "dye_disperse_optimized",
+      "name": "Dyes — disperse (optimized bath)",
+      "ef_kgco2_per_kg": 6.5,
+      "alternatives": []
+    },
+    {
+      "id": "dye_natural_limited",
+      "name": "Dyes — natural / low-salt (limited applicability)",
+      "ef_kgco2_per_kg": 3.5,
+      "alternatives": []
+    },
+    {
+      "id": "salt_process",
+      "name": "Salt (Glauber's / NaCl) — process",
+      "ef_kgco2_per_kg": 0.35,
+      "alternatives": [
+        "salt_reduced_profile"
+      ]
+    },
+    {
+      "id": "salt_reduced_profile",
+      "name": "Salt — reduced-salt recipe profile",
+      "ef_kgco2_per_kg": 0.2,
+      "alternatives": []
+    },
+    {
+      "id": "auxiliaries_standard",
+      "name": "Auxiliaries — surfactants, dispersants (standard)",
+      "ef_kgco2_per_kg": 6.0,
+      "alternatives": [
+        "auxiliaries_green"
+      ]
+    },
+    {
+      "id": "auxiliaries_green",
+      "name": "Auxiliaries — bio-based / low-toxicity",
+      "ef_kgco2_per_kg": 3.2,
+      "alternatives": []
+    },
+    {
+      "id": "caustic_soda",
+      "name": "Caustic soda (NaOH)",
+      "ef_kgco2_per_kg": 2.1,
+      "alternatives": [
+        "caustic_recovery"
+      ]
+    },
+    {
+      "id": "caustic_recovery",
+      "name": "Caustic — recovery / closed loop",
+      "ef_kgco2_per_kg": 0.9,
+      "alternatives": []
+    },
+    {
+      "id": "bleach_h2o2_route",
+      "name": "Bleaching — peroxide-based route",
+      "ef_kgco2_per_kg": 4.5,
+      "alternatives": [
+        "bleach_enzyme_prep"
+      ]
+    },
+    {
+      "id": "bleach_enzyme_prep",
+      "name": "Bleaching — enzyme prep (reduced chemistry)",
+      "ef_kgco2_per_kg": 2.8,
+      "alternatives": []
+    },
+    {
+      "id": "softener_finishing_std",
+      "name": "Finishing — softener (standard)",
+      "ef_kgco2_per_kg": 7.0,
+      "alternatives": [
+        "softener_low_voc"
+      ]
+    },
+    {
+      "id": "softener_low_voc",
+      "name": "Finishing — low-VOC / concentrated softener",
+      "ef_kgco2_per_kg": 4.0,
+      "alternatives": []
+    },
+    {
+      "id": "resin_finishing",
+      "name": "Finishing — resin / easy-care",
+      "ef_kgco2_per_kg": 8.5,
+      "alternatives": [
+        "resin_low_formaldehyde"
+      ]
+    },
+    {
+      "id": "resin_low_formaldehyde",
+      "name": "Finishing — low-formaldehyde resin",
+      "ef_kgco2_per_kg": 5.5,
+      "alternatives": []
+    }
   ],
-  "weights": { "material": 0.35, "energy": 0.28, "water": 0.12, "chemical": 0.25 },
+  "weights": {
+    "material": 0.35,
+    "energy": 0.28,
+    "water": 0.12,
+    "chemical": 0.25
+  },
   "industry_ranges": {
-    "material_kgco2": { "min": 0, "max": 25000 },
-    "energy_kgco2": { "min": 0, "max": 8000 },
-    "water_kgco2": { "min": 0, "max": 400 },
-    "chemical_kgco2": { "min": 0, "max": 20000 },
-    "total_kgco2": { "min": 0, "max": 45000 }
+    "material_kgco2": {
+      "min": 0,
+      "max": 25000
+    },
+    "energy_kgco2": {
+      "min": 0,
+      "max": 8000
+    },
+    "water_kgco2": {
+      "min": 0,
+      "max": 400
+    },
+    "chemical_kgco2": {
+      "min": 0,
+      "max": 20000
+    },
+    "total_kgco2": {
+      "min": 0,
+      "max": 45000
+    }
   },
   "benchmarks_by_process": {
     "fiber_production": {
-      "materials": [{ "typeId": "cotton_conventional", "quantityKg": 1000 }],
-      "energy": [
-        { "sourceId": "electricity_grid", "amount": 800 },
-        { "sourceId": "steam_natural_gas", "amount": 1200 }
+      "materials": [
+        {
+          "typeId": "cotton_conventional",
+          "quantityKg": 1000
+        }
       ],
-      "water": [{ "scenarioId": "water_municipal_cold", "liters": 5000 }],
-      "chemicals": [{ "typeId": "auxiliaries_standard", "quantityKg": 15 }]
+      "energy": [
+        {
+          "sourceId": "electricity_grid",
+          "amount": 800
+        },
+        {
+          "sourceId": "steam_natural_gas",
+          "amount": 1200
+        }
+      ],
+      "water": [
+        {
+          "scenarioId": "water_municipal_cold",
+          "liters": 5000
+        }
+      ],
+      "chemicals": [
+        {
+          "typeId": "auxiliaries_standard",
+          "quantityKg": 15
+        }
+      ]
     },
     "spinning": {
-      "materials": [{ "typeId": "cotton_conventional", "quantityKg": 1000 }],
-      "energy": [{ "sourceId": "electricity_grid", "amount": 2800 }],
-      "water": [{ "scenarioId": "water_municipal_cold", "liters": 800 }],
-      "chemicals": [{ "typeId": "auxiliaries_standard", "quantityKg": 5 }]
+      "materials": [
+        {
+          "typeId": "cotton_conventional",
+          "quantityKg": 1000
+        }
+      ],
+      "energy": [
+        {
+          "sourceId": "electricity_grid",
+          "amount": 2800
+        }
+      ],
+      "water": [
+        {
+          "scenarioId": "water_municipal_cold",
+          "liters": 800
+        }
+      ],
+      "chemicals": [
+        {
+          "typeId": "auxiliaries_standard",
+          "quantityKg": 5
+        }
+      ]
     },
     "knitting": {
-      "materials": [{ "typeId": "polyester_virgin", "quantityKg": 1000 }],
-      "energy": [{ "sourceId": "electricity_grid", "amount": 1800 }],
-      "water": [{ "scenarioId": "water_municipal_cold", "liters": 400 }],
-      "chemicals": [{ "typeId": "auxiliaries_standard", "quantityKg": 8 }]
+      "materials": [
+        {
+          "typeId": "polyester_virgin",
+          "quantityKg": 1000
+        }
+      ],
+      "energy": [
+        {
+          "sourceId": "electricity_grid",
+          "amount": 1800
+        }
+      ],
+      "water": [
+        {
+          "scenarioId": "water_municipal_cold",
+          "liters": 400
+        }
+      ],
+      "chemicals": [
+        {
+          "typeId": "auxiliaries_standard",
+          "quantityKg": 8
+        }
+      ]
     },
     "dyeing": {
-      "materials": [{ "typeId": "cotton_conventional", "quantityKg": 1000 }],
-      "energy": [
-        { "sourceId": "electricity_grid", "amount": 1200 },
-        { "sourceId": "steam_natural_gas", "amount": 9500 }
+      "materials": [
+        {
+          "typeId": "cotton_conventional",
+          "quantityKg": 1000
+        }
       ],
-      "water": [{ "scenarioId": "water_heated_softened", "liters": 110000 }],
+      "energy": [
+        {
+          "sourceId": "electricity_grid",
+          "amount": 1200
+        },
+        {
+          "sourceId": "steam_natural_gas",
+          "amount": 9500
+        }
+      ],
+      "water": [
+        {
+          "scenarioId": "water_heated_softened",
+          "liters": 110000
+        }
+      ],
       "chemicals": [
-        { "typeId": "dye_reactive_standard", "quantityKg": 50 },
-        { "typeId": "salt_process", "quantityKg": 800 },
-        { "typeId": "auxiliaries_standard", "quantityKg": 1340 }
+        {
+          "typeId": "dye_reactive_standard",
+          "quantityKg": 50
+        },
+        {
+          "typeId": "salt_process",
+          "quantityKg": 800
+        },
+        {
+          "typeId": "auxiliaries_standard",
+          "quantityKg": 1340
+        }
       ]
     },
     "finishing": {
-      "materials": [{ "typeId": "cotton_conventional", "quantityKg": 1000 }],
-      "energy": [
-        { "sourceId": "electricity_grid", "amount": 600 },
-        { "sourceId": "steam_natural_gas", "amount": 15000 }
+      "materials": [
+        {
+          "typeId": "cotton_conventional",
+          "quantityKg": 1000
+        }
       ],
-      "water": [{ "scenarioId": "water_heated_softened", "liters": 25000 }],
+      "energy": [
+        {
+          "sourceId": "electricity_grid",
+          "amount": 600
+        },
+        {
+          "sourceId": "steam_natural_gas",
+          "amount": 15000
+        }
+      ],
+      "water": [
+        {
+          "scenarioId": "water_heated_softened",
+          "liters": 25000
+        }
+      ],
       "chemicals": [
-        { "typeId": "softener_finishing_std", "quantityKg": 25 },
-        { "typeId": "resin_finishing", "quantityKg": 15 }
+        {
+          "typeId": "softener_finishing_std",
+          "quantityKg": 25
+        },
+        {
+          "typeId": "resin_finishing",
+          "quantityKg": 15
+        }
       ]
     },
     "garment_manufacturing": {
-      "materials": [{ "typeId": "cotton_conventional", "quantityKg": 1000 }],
-      "energy": [{ "sourceId": "electricity_grid", "amount": 900 }],
-      "water": [{ "scenarioId": "water_municipal_cold", "liters": 3500 }],
-      "chemicals": [{ "typeId": "auxiliaries_standard", "quantityKg": 12 }]
+      "materials": [
+        {
+          "typeId": "cotton_conventional",
+          "quantityKg": 1000
+        }
+      ],
+      "energy": [
+        {
+          "sourceId": "electricity_grid",
+          "amount": 900
+        }
+      ],
+      "water": [
+        {
+          "scenarioId": "water_municipal_cold",
+          "liters": 3500
+        }
+      ],
+      "chemicals": [
+        {
+          "typeId": "auxiliaries_standard",
+          "quantityKg": 12
+        }
+      ]
     },
     "packaging_distribution": {
-      "materials": [{ "typeId": "polyester_recycled", "quantityKg": 50 }],
-      "energy": [{ "sourceId": "electricity_grid", "amount": 300 }],
-      "water": [{ "scenarioId": "water_municipal_cold", "liters": 200 }],
-      "chemicals": [{ "typeId": "auxiliaries_standard", "quantityKg": 2 }]
+      "materials": [
+        {
+          "typeId": "polyester_recycled",
+          "quantityKg": 50
+        }
+      ],
+      "energy": [
+        {
+          "sourceId": "electricity_grid",
+          "amount": 300
+        }
+      ],
+      "water": [
+        {
+          "scenarioId": "water_municipal_cold",
+          "liters": 200
+        }
+      ],
+      "chemicals": [
+        {
+          "typeId": "auxiliaries_standard",
+          "quantityKg": 2
+        }
+      ]
     }
   }
 }

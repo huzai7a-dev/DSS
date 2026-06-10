@@ -1,4 +1,3 @@
-import { Settings, UserCircle } from "lucide-react";
 
 export default function Header() {
   return (
@@ -8,7 +7,7 @@ export default function Header() {
           <span className="text-xl font-bold tracking-tighter text-primary font-heading uppercase">
             Loom DSS
           </span>
-          <div className="hidden md:flex items-center gap-6">
+          {/* <div className="hidden md:flex items-center gap-6">
             <a
               className="text-muted-foreground hover:text-foreground font-heading text-sm tracking-widest uppercase transition-colors"
               href="#"
@@ -27,16 +26,16 @@ export default function Header() {
             >
               Impact
             </a>
-          </div>
+          </div> */}
         </div>
-        <div className="flex items-center gap-4">
+        {/* <div className="flex items-center gap-4">
           <button className="p-2 text-muted-foreground hover:bg-muted transition-colors">
             <Settings className="w-5 h-5" />
           </button>
           <button className="p-2 text-muted-foreground hover:bg-muted transition-colors">
             <UserCircle className="w-5 h-5" />
           </button>
-        </div>
+        </div> */}
       </nav>
     </header>
   );

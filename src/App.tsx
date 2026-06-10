@@ -23,7 +23,7 @@ export default function App() {
 
   const handleSelect = (id: ProcessId) => {
     setActiveProcessId(id);
-    applyBenchmark(id);
+    applyBenchmark(id, { zeroed: true });
     // Smooth scroll to AuditInput stage 2
     setTimeout(() => {
       document.getElementById("audit-input")?.scrollIntoView({ behavior: "smooth" });
@@ -73,6 +73,8 @@ export default function App() {
               data={auditInput} 
               onChange={setAuditInput} 
               onCalculate={handleCalculate}
+              activeProcessId={activeProcessId}
+              onLoadBenchmark={() => applyBenchmark(activeProcessId)}
             />
           )}
         </motion.div>
